@@ -113,7 +113,6 @@ fn month_str_to_num(month: String) -> u32 {
     let trimmed = month.trim();
     let lowered = trimmed.to_lowercase();
     let substr = lowered.get(0..3).unwrap_or("");
-    println!("month_str_to_num: Sanitised month is '{}'", substr);
     match substr {
         "jan" => 1,
         "feb" => 2,
