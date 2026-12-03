@@ -1,7 +1,8 @@
 ﻿# Cal
 
 Prints a calendar view of the current month to the terminal.
-Also shows week-numbers.
+You can also specify a month and year to show instead.
+Shows week-numbers.
 
 <p style="text-align:center">
     <img src="example.png" alt="Screenshot of the programme's output"/>
