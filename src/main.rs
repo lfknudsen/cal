@@ -14,13 +14,12 @@ fn main() {
                                .unwrap()
                                .num_days_in_month() as u32;
 
-    println!("First day: {}", first_day);
     // Print headers
-    println!("{: ^23}", now.format("%B %Y"));
-    println!("\x1b[1m\x1b[4m    Mo Tu We Th Fr Sa Su\x1b[0m");
+    println!("{: ^25}", now.format("%B %Y"));
+    println!("\x1b[1m\x1b[4m     Mo Tu We Th Fr Sa Su\x1b[0m");
 
     // Print first line
-    print!("\x1b[3m\x1b[90m{: >2}\x1b[0m  ", week_number);
+    print!("\x1b[3m\x1b[90m{: >2}\x1b[0m │ ", week_number);
     // Print last days from previous month...
     for i in 0..(first_day - 1) {
         print!("\x1b[2m{: >2}\x1b[0m ", prev_month_days - (first_day - 2 - i));
@@ -35,12 +34,12 @@ fn main() {
     println!();
 
     // Print remaining lines
-    let next_day = 7 - first_day;
-    let mut next = first.checked_add_days(days(next_day)).unwrap();
+    let days_left_in_week = days(7 - first_day);
+    let mut next = first.checked_add_days(days_left_in_week).unwrap();
     let one_week = days(7);
     while next.month() == now.month() {
 
-        print!("\x1b[3m\x1b[90m{: >2}\x1b[0m  ", next.iso_week().week());
+        print!("\x1b[3m\x1b[90m{: >2}\x1b[0m │ ", next.iso_week().week() + 1);
         let num_days_in_month = next.num_days_in_month() as u32;
 
         for i in 1..8 {
