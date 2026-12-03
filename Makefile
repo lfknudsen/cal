@@ -1,4 +1,2 @@
 ﻿all:
-	cargo build -r
-	mv target/release/cal.exe .
-	install
+	cargo build -r; cd target/release; install cal.exe
