@@ -9,21 +9,42 @@ Also shows week-numbers.
 
 ## Setup
 
-You can use the included Makefile if you have my [install](https://gitlab.com/lfknudsen/install) programme:
+If you have my [install](https://gitlab.com/lfknudsen/install) programme and are on Windows,
+you can use the included Makefile:
 
 ```
 make
 ```
 
-Or, you can execute
+Otherwise, execute the following command and move the new binary file in
+`target/release` to a location on your PATH:
 ```
 cargo build -r
 ```
 
-and move the new binary file in `target/release` to a location on your PATH.
-
 ## Usage
 
 ```
-cal
+cal [<month> [<year>]]
+```
+
+If `month` and `year` are omitted, will print the current month and highlight the current day.\
+Only the first three lettes of the month name are parsed.
+
+To print usage information and exit, execute either of the following:
+```
+cal -h
+```
+
+```
+cal --help
+```
+
+#### Examples:
+```
+cal feb
+```
+
+```
+cal december 2021
 ```
